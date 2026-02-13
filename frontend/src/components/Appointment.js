@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-// 🔹 Date formatter
+//  Date formatter
 const formatDate = (date) => {
   const d = new Date(date);
   return d.toLocaleDateString("en-IN", {
@@ -19,7 +19,7 @@ function Appointment() {
   const [appointmentDate, setAppointmentDate] = useState("");
   const [reason, setReason] = useState("");
 
-  // 🔹 Fetch Appointments
+  //  Fetch Appointments
   const fetchAppointments = () => {
     axios
       .get("http://localhost:8080/appointments")
@@ -27,7 +27,7 @@ function Appointment() {
       .catch(() => alert("Error fetching appointments"));
   };
 
-  // 🔹 Fetch Patients for Dropdown
+  //  Fetch Patients for Dropdown
   const fetchPatients = () => {
     axios
       .get("http://localhost:8080/patients?page=0&size=100")
@@ -35,13 +35,13 @@ function Appointment() {
       .catch(() => alert("Error fetching patients"));
   };
 
-  // 🔹 Load data on page load
+  //  Load data on page load
   useEffect(() => {
     fetchAppointments();
     fetchPatients();
   }, []);
 
-  // 🔹 Add Appointment
+  //  Add Appointment
   const addAppointment = () => {
     if (patientName === "") {
       alert("Patient name is required");
@@ -76,7 +76,7 @@ function Appointment() {
     <div className="container" style={{ marginTop: "20px" }}>
       <h2>Book Appointment</h2>
 
-      {/* ✅ PATIENT DROPDOWN */}
+      {/* PATIENT DROPDOWN */}
       <select
         value={patientName}
         onChange={(e) => setPatientName(e.target.value)}
@@ -89,7 +89,7 @@ function Appointment() {
         ))}
       </select>
 
-      {/* 📅 DATE */}
+      {/* DATE */}
       <input
         type="date"
         value={appointmentDate}

@@ -19,14 +19,14 @@ public class AppointmentController {
     @Autowired
     private AppointmentRepository appointmentRepository;
 
-    // ✅ ADD
+    // ADD
     @PostMapping
     public ResponseEntity<Appointment> addAppointment(
             @Valid @RequestBody Appointment appointment) {
         return ResponseEntity.ok(appointmentRepository.save(appointment));
     }
 
-    // ✅ GET ALL
+    //  GET ALL
     @GetMapping
     public ResponseEntity<List<Appointment>> getAllAppointments() {
         return ResponseEntity.ok(appointmentRepository.findAll());

@@ -16,7 +16,7 @@
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 20px;   /* 🔥 THIS fixes PatientsAppointments issue */
+  gap: 20px;   /*  THIS fixes PatientsAppointments issue */
 }
 
 .navbar-right a {

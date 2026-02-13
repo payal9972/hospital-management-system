@@ -26,7 +26,7 @@ public class PatientController {
     @Autowired
     private PatientRepository patientRepository;
 
-    // ✅ GET ALL (Pagination)
+    //  GET ALL (Pagination)
     @GetMapping
     public ResponseEntity<ApiResponse<Page<PatientDTO>>> getAllPatients(
             @RequestParam(defaultValue = "0") int page,
@@ -42,7 +42,7 @@ public class PatientController {
         );
     }
 
-    // ✅ SAVE
+    //  SAVE
     @PostMapping
     public ResponseEntity<ApiResponse<PatientDTO>> savePatient(
             @Valid @RequestBody Patient patient) {
@@ -55,7 +55,7 @@ public class PatientController {
         );
     }
 
-    // ✅ UPDATE
+    //  UPDATE
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<PatientDTO>> updatePatient(
             @PathVariable Long id,
@@ -94,7 +94,7 @@ public class PatientController {
         );
     }
 
-    // ✅ SEARCH
+    //  SEARCH
     @GetMapping("/search")
     public ResponseEntity<ApiResponse<List<PatientDTO>>> searchPatients(
             @RequestParam(required = false) String name,
@@ -119,7 +119,7 @@ public class PatientController {
         );
     }
 
-    // 🔁 ENTITY → DTO
+    //  ENTITY → DTO
     private PatientDTO convertToDTO(Patient patient) {
         return new PatientDTO(
                 patient.getId(),

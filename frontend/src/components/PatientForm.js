@@ -6,7 +6,7 @@ function PatientForm({ fetchPatients, editingPatient, setEditingPatient }) {
   const [age, setAge] = useState("");
   const [disease, setDisease] = useState("");
 
-  // 🔄 Edit mode fill
+  //  Edit mode fill
   React.useEffect(() => {
     if (editingPatient) {
       setName(editingPatient.name);

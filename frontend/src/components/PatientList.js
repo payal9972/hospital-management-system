@@ -16,7 +16,7 @@ function PatientList() {
   const [searchName, setSearchName] = useState("");
   const [searchDisease, setSearchDisease] = useState("");
 
-  // 🔁 FETCH PATIENTS
+  //  FETCH PATIENTS
   const fetchPatients = useCallback(() => {
     axios
       .get(`http://localhost:8080/patients?page=${page}&size=${size}`)
@@ -28,7 +28,7 @@ function PatientList() {
     fetchPatients();
   }, [fetchPatients]);
 
-  // 🔍 SEARCH
+  //  SEARCH
   const searchPatients = () => {
     let url = "http://localhost:8080/patients/search";
     if (searchName) url += `?name=${searchName}`;
@@ -37,7 +37,7 @@ function PatientList() {
     axios.get(url).then((res) => setPatients(res.data.data));
   };
 
-  // ❌ DELETE
+  //  DELETE
   const deletePatient = (id) => {
     if (window.confirm("Are you sure you want to delete this patient?")) {
       axios.delete(`http://localhost:8080/patients/${id}`).then(() => {
@@ -47,7 +47,7 @@ function PatientList() {
     }
   };
 
-  // ✏️ EDIT
+  //  EDIT
   const handleEdit = (p) => {
     setEditingPatient(p);
     setName(p.name);
@@ -55,7 +55,7 @@ function PatientList() {
     setDisease(p.disease);
   };
 
-  // 🧠 VALIDATION FUNCTION
+  //  VALIDATION FUNCTION
   const validateForm = () => {
     if (name.trim() === "") {
       alert("Name is required");
@@ -72,7 +72,7 @@ function PatientList() {
     return true;
   };
 
-  // ➕ ADD
+  //  ADD
   const addPatient = () => {
     if (!validateForm()) return;
 
@@ -87,7 +87,7 @@ function PatientList() {
       });
   };
 
-  // 🔄 UPDATE
+  //  UPDATE
   const updatePatient = () => {
     if (!validateForm()) return;
 

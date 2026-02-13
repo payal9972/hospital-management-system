@@ -6,10 +6,10 @@ function Login() {
   const [password, setPassword] = useState("");
 
   const login = () => {
-    // ✅ HARD-CODED ADMIN CREDENTIALS
+    //  HARD-CODED ADMIN CREDENTIALS
     if (username === "admin" && password === "admin123") {
       localStorage.setItem("loggedIn", "true");
-      window.location.href = "/dashboard";   // ✅ redirect HERE
+      window.location.href = "/dashboard";   //  redirect HERE
     } else {
       alert("Invalid admin credentials");
     }
