@@ -1,0 +1,9 @@
+# frontend
+frontend/node_modules/
+frontend/build/
+
+# backend (Spring Boot)
+backend/target/
+
+# common
+.env
